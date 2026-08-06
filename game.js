@@ -10,13 +10,17 @@ function splitmix32(a) {
   }
 }
 
-const IDS = Array.from(Array(732).keys())
-const UNUSED = [0, 43, 59, 235, 587, 613, 620, 630, 648, 656, 662, 666, 714, 715, 718]
-UNUSED.forEach(id => {
-	IDS.pop(IDS.indexOf(id))
-})
+
 
 function onLoad() {
+	const IDS = Array.from(Array(732).keys())
+	const UNUSED = [0, 43, 59, 235, 587, 613, 620, 630, 648, 656, 662, 666, 714, 715, 718]
+	UNUSED.forEach(id => {
+		IDS.splice(IDS.indexOf(id), 1)
+	})
+
+	console.log(IDS)
+	
 	const PAGE = new URL(window.location.href)
 	const PARAMS = new URLSearchParams(PAGE.search)
 	let items = []
