@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<head>
+
+</head>
+
+<body onload="onLoad()">
+	<input type="range" id="itemCount" name="itemCount" min="15" max="50" value="25"/>
+	<label for="itemCount" id="itemCountDisp">
+		<script>
+			document.getElementById("itemCountDisp").innerHTML=document.getElementById("itemCount").value*2
+		</script>
+	</label>
+	<br>
+	<input type="text" id="seed" placeholder="Seed (optional)">
+	<br>
+	<button id="generate">Generate</button>
+	<script src="index.js"></script>
+</body>

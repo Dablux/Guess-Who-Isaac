@@ -1,0 +1,16 @@
+#itemGrid {
+	width: 50vw;
+	height:fit-content;
+	border-collapse: collapse;
+}
+
+#yourItem {
+	display: inline;
+	color:red;
+}
+
+#itemGrid>tr>td {
+	height:50px;
+	border: 2px solid black;
+	text-align: center;
+}
