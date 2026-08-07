@@ -12,9 +12,17 @@
 }
 
 #itemGrid>tr>td>div{
+	position: relative;
 	aspect-ratio: 1 / 1;
 }
 
+.wikiButton{
+	position: absolute;
+	image-rendering: pixelated;
+	top:0px;
+	right: 0px;
+	height: 30%;
+}
 
 .itemIcon {
 	height: 100%;

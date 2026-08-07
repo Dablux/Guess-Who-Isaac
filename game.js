@@ -3,19 +3,25 @@ var executeafterload = () => {}
 var yourItem = null
 
 function splitmix32(a) {
- return function() {
-   a |= 0;
-   a = a + 0x9e3779b9 | 0;
-   let t = a ^ a >>> 16;
-   t = Math.imul(t, 0x21f0aaad);
-   t = t ^ t >>> 15;
-   t = Math.imul(t, 0x735a2d97);
-   return ((t = t ^ t >>> 15) >>> 0) / 4294967296;
-  }
+	return function() {
+		a |= 0;
+		a = a + 0x9e3779b9 | 0;
+		let t = a ^ a >>> 16;
+		t = Math.imul(t, 0x21f0aaad);
+		t = t ^ t >>> 15;
+		t = Math.imul(t, 0x735a2d97);
+		return ((t = t ^ t >>> 15) >>> 0) / 4294967296;
+	}
 }
 
 function loadImages(data) {
 	let table = document.getElementById("itemGrid")
+	let helpMe = document.createElement("img")
+	helpMe.src = "questionmark.png"
+	// let helpLink = document.createElement("a")
+	// helpLink.appendChild(helpMe)
+	// helpLink.target= "_blank"
+	helpMe.classList.add("wikiButton")
 
 	Array.from(table.children).forEach(row => {
 		Array.from(row.children).forEach(itemCell => {
@@ -24,26 +30,27 @@ function loadImages(data) {
 			let id = itemCell.dataset.itemId
 			let iIndex = `id${id}`
 			let itemIcon = document.createElement("img")
-			let itemWikiLink = document.createElement("a")
 			let itemCellContent = document.createElement("div")
+			let wikiButton = helpMe.cloneNode(true)
 
 			itemIcon.src = `https://isaacguru.com/core/data/isaac/collectibles/${data[iIndex].imageName}`
 			itemIcon.classList.add("itemIcon")
-			itemWikiLink.href = `https://isaacguru.com/wiki/isaac/c${id}` 
-			itemWikiLink.target= "_blank"
+			wikiButton.addEventListener("mousedown", () => {window.open( `https://isaacguru.com/wiki/isaac/c${id}`, "{_blank")});
+							
+			wikiButton.appendChild(itemIcon)
+			itemCellContent.appendChild(itemIcon)
+			itemCellContent.appendChild(wikiButton)
 			
-			itemWikiLink.appendChild(itemIcon)
-			itemCellContent.appendChild(itemWikiLink)
 			itemCell.appendChild(itemCellContent)
-
-			if (id == yourItem) {
-				let yourItemContainer = document.getElementById("yourItemContainer")
-				let yourItemATag = document.getElementById("yourItem")
-				yourItemATag.innerHTML = ""
-				let yourItemIcon = itemWikiLink.cloneNode(true)
-				yourItemIcon.classList.add("yourItem")
-				yourItemATag.appendChild(yourItemIcon)
-			}
+			
+			// if (id == yourItem) {
+			// 	let yourItemContainer = document.getElementById("yourItemContainer")
+			// 	let yourItemATag = document.getElementById("yourItem")
+			// 	yourItemATag.innerHTML = ""
+			// 	let yourItemIcon = itemWikiLink.cloneNode(true)
+			// 	yourItemIcon.classList.add("yourItem")
+			// 	yourItemATag.appendChild(yourItemIcon)
+			// }
 		})
 	})
 }
@@ -95,6 +102,18 @@ function onLoad() {
 		let itemCell = document.createElement("td")
 		itemCell.innerHTML = `<a href="https://isaacguru.com/wiki/isaac/c${id}" target="_blank">${id}</a>`
 		itemCell.dataset["itemId"] = id
+		itemCell.dataset["crossedOut"] = false
+
+		itemCell.addEventListener("mousedown", function (e) {
+			this.dataset.crossedOut = this.dataset.crossedOut === "false"
+			if (this.dataset.crossedOut === "true") {
+				this.style.background = "red"
+			} else {
+				console.log("off")
+				this.style.removeProperty("background")
+			}
+		})
+
 		row.appendChild(itemCell)
 		if (c == 9) {
 			table.appendChild(row)
