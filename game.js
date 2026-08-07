@@ -35,22 +35,32 @@ function loadImages(data) {
 
 			itemIcon.src = `https://isaacguru.com/core/data/isaac/collectibles/${data[iIndex].imageName}`
 			itemIcon.classList.add("itemIcon")
-			wikiButton.addEventListener("mousedown", () => {window.open( `https://isaacguru.com/wiki/isaac/c${id}`, "{_blank")});
+			wikiButton.addEventListener("click", (e) => {e.stopPropagation(); window.open( `https://isaacguru.com/wiki/isaac/c${id}`, "{_blank")});
 							
 			wikiButton.appendChild(itemIcon)
 			itemCellContent.appendChild(itemIcon)
 			itemCellContent.appendChild(wikiButton)
+
+			itemCellContent.addEventListener("click", function (e) {
+				e.stopPropagation()
+				this.parentNode.dataset.crossedOut = this.parentNode.dataset.crossedOut === "false"
+				if (this.parentNode.dataset.crossedOut === "true") {
+					this.parentNode.style.background = "red"
+				} else {
+					this.parentNode.style.removeProperty("background")
+				}
+			})
 			
 			itemCell.appendChild(itemCellContent)
 			
-			// if (id == yourItem) {
-			// 	let yourItemContainer = document.getElementById("yourItemContainer")
-			// 	let yourItemATag = document.getElementById("yourItem")
-			// 	yourItemATag.innerHTML = ""
-			// 	let yourItemIcon = itemWikiLink.cloneNode(true)
-			// 	yourItemIcon.classList.add("yourItem")
-			// 	yourItemATag.appendChild(yourItemIcon)
-			// }
+			if (id == yourItem) {
+				let yourItemContainer = document.getElementById("yourItemContainer")
+				let yourItemATag = document.getElementById("yourItem")
+				yourItemATag.innerHTML = ""
+				let yourItemIcon = itemIcon.cloneNode(true)
+				yourItemIcon.classList.add("yourItem")
+				yourItemATag.appendChild(yourItemIcon)
+			}
 		})
 	})
 }
@@ -104,16 +114,6 @@ function onLoad() {
 		itemCell.dataset["itemId"] = id
 		itemCell.dataset["crossedOut"] = false
 
-		itemCell.addEventListener("mousedown", function (e) {
-			this.dataset.crossedOut = this.dataset.crossedOut === "false"
-			if (this.dataset.crossedOut === "true") {
-				this.style.background = "red"
-			} else {
-				console.log("off")
-				this.style.removeProperty("background")
-			}
-		})
-
 		row.appendChild(itemCell)
 		if (c == 9) {
 			table.appendChild(row)
@@ -128,7 +128,7 @@ function onLoad() {
 	
 	yourItem = items[Math.floor(Math.random()*items.length)]
 	let yourItemATag = document.getElementById("yourItem")
-	yourItemATag.href = `"https://isaacguru.com/wiki/isaac/c${yourItem}"`
+	yourItemATag.href = `https://isaacguru.com/wiki/isaac/c${yourItem}`
 	yourItemATag.target= `"_blank">`
 	yourItemATag.innerHTML=yourItem
 }
