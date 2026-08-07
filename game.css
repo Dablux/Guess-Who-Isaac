@@ -4,13 +4,34 @@
 	border-collapse: collapse;
 }
 
-#yourItem {
-	display: inline;
-	color:red;
-}
 
 #itemGrid>tr>td {
 	height:50px;
 	border: 2px solid black;
 	text-align: center;
+}
+
+#itemGrid>tr>td>div{
+	aspect-ratio: 1 / 1;
+}
+
+
+.itemIcon {
+	height: 100%;
+    image-rendering: pixelated;
+}
+
+.yourItem {
+	display: flex;
+}
+
+.yourItem>img {
+	height: 30vh;
+}
+
+#yourItemContainer {
+	display: inline;
+	color:red;
+	/* width:20%;
+	height:20%; */
 }

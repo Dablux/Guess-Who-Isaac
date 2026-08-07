@@ -1,3 +1,7 @@
+var domloaded = false
+var executeafterload = () => {}
+var yourItem = null
+
 function splitmix32(a) {
  return function() {
    a |= 0;
@@ -10,30 +14,79 @@ function splitmix32(a) {
   }
 }
 
+function loadImages(data) {
+	let table = document.getElementById("itemGrid")
+
+	Array.from(table.children).forEach(row => {
+		Array.from(row.children).forEach(itemCell => {
+			itemCell.innerHTML = ""
+
+			let id = itemCell.dataset.itemId
+			let iIndex = `id${id}`
+			let itemIcon = document.createElement("img")
+			let itemWikiLink = document.createElement("a")
+			let itemCellContent = document.createElement("div")
+
+			itemIcon.src = `https://isaacguru.com/core/data/isaac/collectibles/${data[iIndex].imageName}`
+			itemIcon.classList.add("itemIcon")
+			itemWikiLink.href = `https://isaacguru.com/wiki/isaac/c${id}` 
+			itemWikiLink.target= "_blank"
+			
+			itemWikiLink.appendChild(itemIcon)
+			itemCellContent.appendChild(itemWikiLink)
+			itemCell.appendChild(itemCellContent)
+
+			if (id == yourItem) {
+				let yourItemContainer = document.getElementById("yourItemContainer")
+				let yourItemATag = document.getElementById("yourItem")
+				yourItemATag.innerHTML = ""
+				let yourItemIcon = itemWikiLink.cloneNode(true)
+				yourItemIcon.classList.add("yourItem")
+				yourItemATag.appendChild(yourItemIcon)
+			}
+		})
+	})
+}
+
+function loadImagesCallback(data) {
+	return function () {
+		loadImages(data)
+	}
+}
 
 
 function onLoad() {
-	const IDS = Array.from(Array(732).keys())
-	const UNUSED = [0, 43, 59, 235, 587, 613, 620, 630, 648, 656, 662, 666, 714, 715, 718]
+	fetch("data.json")
+		.then(response => response.json())
+		.then(data => {
+			if (domloaded) {
+				loadImages(data)
+			} else {
+				executeafterload = loadImagesCallback(data)
+			}
+		})
+		.catch(error => console.error("JSON Error:", error))
+
+	const IDS = Array.from(Array(733).keys())
+	const UNUSED = [0, 43, 59, 61, 235, 587, 613, 620, 630, 648, 656, 662, 666, 714, 715, 718]
 	UNUSED.forEach(id => {
 		IDS.splice(IDS.indexOf(id), 1)
 	})
-
-	console.log(IDS)
 	
 	const PAGE = new URL(window.location.href)
 	const PARAMS = new URLSearchParams(PAGE.search)
-	let items = []
+	
+	
 	
 	const prng = splitmix32(PARAMS.get("s"))
-
+	
+	let items = []
 	for (let i = 0; i < PARAMS.get("i"); i += 1) {
 		let id = IDS[Math.floor(prng() * IDS.length)]
 		items.push(id)
 		IDS.splice(IDS.indexOf(id), 1)
 	}
-	console.log(items)
-
+	
 	let c = 0
 	let table = document.getElementById("itemGrid")
 	let row = document.createElement("tr")
@@ -41,6 +94,7 @@ function onLoad() {
 	items.forEach(id => {
 		let itemCell = document.createElement("td")
 		itemCell.innerHTML = `<a href="https://isaacguru.com/wiki/isaac/c${id}" target="_blank">${id}</a>`
+		itemCell.dataset["itemId"] = id
 		row.appendChild(itemCell)
 		if (c == 9) {
 			table.appendChild(row)
@@ -48,12 +102,19 @@ function onLoad() {
 		}
 		c = (c + 1) % 10
 	})
-
+	
 	if (c != 9) {
 		table.appendChild(row)
 	}
-
-	const YOU = items[Math.floor(Math.random()*items.length)]
-	document.getElementById("yourItem").innerHTML = `Your item is <a href="https://isaacguru.com/wiki/isaac/c${YOU}" target="_blank">${YOU}</a>`
-	console.log(YOU)
+	
+	yourItem = items[Math.floor(Math.random()*items.length)]
+	let yourItemATag = document.getElementById("yourItem")
+	yourItemATag.href = `"https://isaacguru.com/wiki/isaac/c${yourItem}"`
+	yourItemATag.target= `"_blank">`
+	yourItemATag.innerHTML=yourItem
 }
+
+document.addEventListener("DOMContentLoaded", (event) => {
+	domloaded = true
+	executeafterload()
+});
