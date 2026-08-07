@@ -1,18 +1,23 @@
 <!DOCTYPE html>
 <head>
-
+	<link rel="stylesheet" href="index.css"/>
 </head>
 
 <body onload="onLoad()">
-	<input type="range" id="itemCount" name="itemCount" min="15" max="50" value="25"/>
-	<label for="itemCount" id="itemCountDisp">
-		<script>
-			document.getElementById("itemCountDisp").innerHTML=document.getElementById("itemCount").value*2
-		</script>
-	</label>
-	<br>
-	<input type="text" id="seed" placeholder="Seed (optional)">
-	<br>
-	<button id="generate">Generate</button>
+	<div id="content", class="alignV">
+		<div id="itemSliderContainer", class="alignV">
+			<label for="itemCount" id="itemCountDisp">
+			</label>
+			<div>
+				<input type="range" id="itemCount" name="itemCount" min="15" max="50" value="25"/>
+			</div>
+			<script>
+					document.getElementById("itemCountDisp").innerHTML= `Items: ${document.getElementById("itemCount").value*2}`
+			</script>
+			
+		</div>
+		<input type="text" id="seed" placeholder="Seed (optional)">
+		<button id="generate">Generate</button>
+	</div>
 	<script src="index.js"></script>
 </body>

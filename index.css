@@ -1,0 +1,52 @@
+html, body {
+	min-height: 100vh;
+	margin:0px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+}
+
+#content {
+	align-items: center;
+	justify-content: center;
+	width: 50vw;
+	/* height:100vh; */
+}
+
+#content > *{
+	margin: 20px;
+	width: 100%;
+}
+
+
+.alignH {
+	display: flex;
+	flex-direction: row;
+}
+
+.alignV {
+	display: flex;
+	flex-direction: column;
+}
+
+#itemSliderContainer {
+	padding: 0;
+	align-items: left;
+	width:fit-content;
+}
+
+
+#itemCount {
+	width: 10vw;
+}
+
+#seed {
+	width: 20%;
+}
+
+#generate {
+	width: 20%;
+	aspect-ratio: 5 / 3;
+}
+

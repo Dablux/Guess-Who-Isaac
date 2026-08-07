@@ -31,6 +31,7 @@ function loadImages(data) {
 			let iIndex = `id${id}`
 			let itemIcon = document.createElement("img")
 			let itemCellContent = document.createElement("div")
+			itemCellContent.classList.add("itemCell")
 			let wikiButton = helpMe.cloneNode(true)
 
 			itemIcon.src = `https://isaacguru.com/core/data/isaac/collectibles/${data[iIndex].imageName}`
@@ -54,10 +55,13 @@ function loadImages(data) {
 			itemCell.appendChild(itemCellContent)
 			
 			if (id == yourItem) {
-				let yourItemContainer = document.getElementById("yourItemContainer")
 				let yourItemATag = document.getElementById("yourItem")
 				yourItemATag.innerHTML = ""
-				let yourItemIcon = itemIcon.cloneNode(true)
+
+				let yourItemContainer = document.getElementById("yourItemContainer")
+				let yourItemIcon = itemCellContent.cloneNode(true)
+				let yourItemWikiButton = yourItemIcon.lastChild // this might break later but its easy for now
+				yourItemWikiButton.addEventListener("click", (e) => {e.stopPropagation(); window.open( `https://isaacguru.com/wiki/isaac/c${id}`, "{_blank")});
 				yourItemIcon.classList.add("yourItem")
 				yourItemATag.appendChild(yourItemIcon)
 			}
@@ -128,6 +132,7 @@ function onLoad() {
 	
 	yourItem = items[Math.floor(Math.random()*items.length)]
 	let yourItemATag = document.getElementById("yourItem")
+	yourItemATag.innerHTML
 	yourItemATag.href = `https://isaacguru.com/wiki/isaac/c${yourItem}`
 	yourItemATag.target= `"_blank">`
 	yourItemATag.innerHTML=yourItem

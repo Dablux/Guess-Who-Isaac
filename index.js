@@ -8,7 +8,7 @@ function onLoad() {
 	let slider = document.getElementById("itemCount")
 	let sliderLabel = document.getElementById("itemCountDisp")
 	slider.addEventListener("input", () => {
-		sliderLabel.innerHTML = slider.value * 2;
+		sliderLabel.innerHTML = `Items: ${slider.value * 2}`;
 	}, false)
 
 	document.getElementById("generate").onclick = function () {
