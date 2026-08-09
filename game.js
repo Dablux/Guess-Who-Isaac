@@ -34,7 +34,11 @@ function loadImages(data) {
 			itemCellContent.classList.add("itemCell")
 			let wikiButton = helpMe.cloneNode(true)
 
-			itemIcon.src = `https://isaacguru.com/core/data/isaac/collectibles/${data[iIndex].imageName}`
+			if (id == "633") {
+				itemIcon.src = "https://isaacguru.com/core/assets/img/items/dogma.gif"
+			} else {
+				itemIcon.src = `https://isaacguru.com/core/data/isaac/collectibles/${data[iIndex].imageName}`
+			}
 			itemIcon.classList.add("itemIcon")
 			wikiButton.addEventListener("click", (e) => {e.stopPropagation(); window.open( `https://isaacguru.com/wiki/isaac/c${id}`, "{_blank")});
 							
